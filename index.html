@@ -1,276 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#160f2b">
+    <meta name="description" content="A little birthday universe made with love for Nirali.">
+    <title>HAPPY BIRTHDAY NIRALI ❤️🎂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-label="Preparing your birthday surprise">
+      <div class="loader__cake" aria-hidden="true">🎂</div>
+      <span>Making a little magic…</span>
+      <div class="loader__line"><i></i></div>
+    </div>
 
-<div id="app">
+    <main>
+      <section class="welcome screen" id="welcome" aria-labelledby="welcome-title">
+        <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
+        <div class="welcome__glow welcome__glow--one"></div>
+        <div class="welcome__glow welcome__glow--two"></div>
+        <div class="welcome__decor welcome__decor--heart" aria-hidden="true">♡</div>
+        <div class="welcome__decor welcome__decor--flower" aria-hidden="true">✿</div>
+        <div class="welcome__decor welcome__decor--spark" aria-hidden="true">✧</div>
+        <div class="welcome__decor welcome__decor--butterfly" aria-hidden="true">🦋</div>
+        <div class="welcome__content">
+          <div class="eyebrow"><span></span> A LITTLE UNIVERSE, MADE FOR YOU <span></span></div>
+          <h1 id="welcome-title">HAPPY BIRTHDAY<br><em>NIRALI</em> <span class="title-heart">♥</span></h1>
+          <p class="welcome__subtitle">A Special Surprise Just For You!</p>
+          <form class="login-card glass" id="login-form">
+            <div class="login-card__icon" aria-hidden="true">✧</div>
+            <p class="eyebrow">YOUR MOMENT IS HERE</p>
+            <h2>Someone Special Is Here!</h2>
+            <label class="sr-only" for="guest-name">Enter your name</label>
+            <input id="guest-name" name="name" autocomplete="name" placeholder="Enter your name" required>
+            <label class="sr-only" for="guest-password">Enter secret password</label>
+            <input id="guest-password" name="password" type="password" autocomplete="current-password" placeholder="Enter secret password" required>
+            <p class="login-card__error" id="login-error" role="alert" aria-live="polite"></p>
+            <button class="button button--primary button--wide" type="submit">Unlock your surprise <span>🎁</span></button>
+            <p class="login-card__note">A little key to a lot of love.</p>
+          </form>
+          <p class="welcome__footnote">MADE WITH ALL MY LOVE <span>♥</span></p>
+        </div>
+        <div class="welcome__scroll" aria-hidden="true"><span></span> YOUR SURPRISE AWAITS</div>
+      </section>
 
-    <!-- ================= LOCK SCREEN ================= -->
+      <div class="site-content" id="celebration" aria-hidden="true">
+        <header class="topbar">
+          <a class="wordmark" href="#hero" aria-label="Back to the beginning">for <span>Nirali</span> <b>♥</b></a>
+          <nav class="topbar__nav" aria-label="Main navigation">
+            <a href="#letter">A little note</a>
+            <a href="#memories">Our memories</a>
+            <a href="#wish">Make a wish</a>
+          </nav>
+          <div class="music-control">
+            <button class="music-toggle" id="music-toggle" type="button" aria-label="Play birthday music" aria-pressed="false">
+              <span class="music-toggle__icon" aria-hidden="true">♫</span><span class="music-toggle__label">PLAY MUSIC</span>
+            </button>
+            <label class="sr-only" for="music-volume">Music volume</label>
+            <input id="music-volume" class="music-volume" type="range" min="0" max="1" value=".24" step=".01">
+          </div>
+        </header>
 
-    <section id="lockScreen">
+        <section class="hero screen" id="hero" aria-labelledby="hero-title">
+          <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+          <div class="hero__aurora"></div>
+          <span class="hero__heart hero__heart--one" aria-hidden="true">♡</span>
+          <span class="hero__heart hero__heart--two" aria-hidden="true">♥</span>
+          <span class="hero__heart hero__heart--three" aria-hidden="true">♡</span>
+          <div class="hero__content">
+            <p class="eyebrow"><span></span> TODAY THE WHOLE WORLD CELEBRATES YOU <span></span></p>
+            <h2 id="hero-title">Happy Birthday,<br><em>Dear Nirali!</em></h2>
+            <p class="hero__copy">A day as lovely, luminous, and one-of-a-kind as you are.</p>
+            <button class="button button--light" type="button" data-scroll="#letter">Start the celebration <span>✦</span></button>
+          </div>
+          <div class="hero__cake" aria-label="A birthday cake with glowing candles">
+            <div class="cake-halo"></div>
+            <div class="cake-candles"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+            <div class="cake cake--top"><span></span></div>
+            <div class="cake cake--middle"><span></span></div>
+            <div class="cake cake--bottom"><span></span></div>
+            <div class="cake-plate"></div>
+            <div class="cake-spark cake-spark--one">✧</div><div class="cake-spark cake-spark--two">✦</div>
+          </div>
+          <div class="hero__side-note">A DAY JUST FOR YOU <span>✳</span> MADE WITH LOVE</div>
+          <a class="hero__scroll" href="#letter"><span></span> SCROLL TO UNWRAP</a>
+        </section>
 
-        <div class="lock-card">
-
-            <div class="lock-top">
-
-
-                <div>
-
-                    <h2>My Princess ❤️</h2>
-                    <p>Enter Passcode</p>
-
-                </div>
-
+        <section class="letter section" id="letter" aria-labelledby="letter-title">
+          <div class="section__ornament" aria-hidden="true">✳</div>
+          <div class="letter__layout">
+            <div class="letter__aside">
+              <p class="eyebrow">A NOTE FROM THE HEART</p>
+              <h2 id="letter-title">For my<br><em>favorite</em><br>person.</h2>
+              <div class="letter__signature">With all my love <span>♥</span></div>
             </div>
-
-            <div class="phone">
-
-                <div id="pinDots">
-
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-
-                </div>
-
-                <div class="dial">
-
-                    <button>1</button>
-                    <button>2</button>
-                    <button>3</button>
-
-                    <button>4</button>
-                    <button>5</button>
-                    <button>6</button>
-
-                    <button>7</button>
-                    <button>8</button>
-                    <button>9</button>
-
-                    <button id="clearBtn">⌫</button>
-                    <button>0</button>
-                    <button id="okBtn">🔓</button>
-
-                </div>
-
+            <div class="letter__card glass">
+              <span class="letter__quote" aria-hidden="true">“</span>
+              <div class="letter__message" id="birthday-message">
+                <p><span class="typewriter">Dear Nirali <span class="pink">♥</span>,</span></p>
+                <p>You are not just my elder sister, you are one of the most special people in my life.</p>
+                <p>May your life always be filled with endless happiness, beautiful memories, success, love, and countless reasons to smile.</p>
+                <p>You deserve all the happiness in this world.</p>
+                <p class="letter__closing">Happy Birthday, Nirali! <span class="pink">♥🎂</span></p>
+              </div>
+              <div class="letter__card-foot"><span>ALWAYS YOURS</span><span>✦ &nbsp; WITH LOVE &nbsp; ✦</span></div>
             </div>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- ================= PAGE 1 ================= -->
-
-    <section id="page1" class="page">
-
-        <div class="hero">
-
-            <h1>
-
-                Happy Birthday
-
-            </h1>
-
-            <h2>
-
-                My Love ❤️
-
-            </h2>
-
-            <img
-                src="photos/photo1.jpg"
-                class="mainPhoto"
-            >
-
-            <p>
-
-                Every moment with you is beautiful.
-
-            </p>
-
-            <button class="nextBtn">
-
-                ↓
-
-            </button>
-
-        </div>
-
-    </section>
-
-
-
-    <!-- PAGE 2 -->
-
-  <section id="page2" class="page">
-
-    <div class="heartSection">
-
-        <h2>Our Memories ❤️</h2>
-
-        <p>
-            Every memory is special...
-        </p>
-
-        <div id="heartContainer">
-
-            <img src="photos/photo1.jpg" class="heart-photo p1">
-            <img src="photos/photo2.jpg" class="heart-photo p2">
-            <img src="photos/photo3.jpg" class="heart-photo p3">
-            <img src="photos/photo4.jpg" class="heart-photo p4">
-            <img src="photos/photo5.jpg" class="heart-photo p5">
-            <img src="photos/photo6.jpg" class="heart-photo p6">
-            <img src="photos/photo7.jpg" class="heart-photo p7">
-            <img src="photos/photo8.jpg" class="heart-photo p8">
-            <img src="photos/photo9.jpg" class="heart-photo p9">
-            <img src="photos/photo10.jpg" class="heart-photo p10">
-            <img src="photos/photo11.jpg" class="heart-photo p11">
-
-        </div>
-
-        <button class="nextBtn">
-            ↓
-        </button>
-
-    </div>
-
-</section>
-
-
-
-    <!-- ================= PAGE 3 ================= -->
-
-<section id="page3" class="page">
-
-    <h2 class="galleryTitle">
-        Beautiful Moments 📸
-    </h2>
-
-    <div class="gallerySlider">
-
-        <div class="galleryTrack">
-
-            <img src="photos/photo1.jpg">
-            <img src="photos/photo2.jpg">
-            <img src="photos/photo3.jpg">
-            <img src="photos/photo4.jpg">
-            <img src="photos/photo5.jpg">
-            <img src="photos/photo6.jpg">
-
-            <img src="photos/photo1.jpg">
-            <img src="photos/photo2.jpg">
-            <img src="photos/photo3.jpg">
-            <img src="photos/photo4.jpg">
-            <img src="photos/photo5.jpg">
-            <img src="photos/photo6.jpg">
-
-        </div>
-
-    </div>
-
-    <button class="nextBtn">
-        ↓
-    </button>
-
-</section>
-
-
-
-  <!-- ================= PAGE 4 ================= -->
-
-<section id="page4" class="page">
-
-    <div class="letterBox">
-
-        <h2>
-            Happy Birthday My Love ❤️
-        </h2>
-
-        <p id="typingText">
-
-            You are the most beautiful part
-            of my life.
-
-            Every day with you is a blessing.
-
-            I wish you happiness,
-            success and endless smiles.
-
-            Thank you for being with me.
-
-            I Love You Forever ❤️
-
-        </p>
-
-    </div>
-
-    <button class="nextBtn">
-        ↓
-    </button>
-
-</section>
-
-
-
-  <!-- ================= PAGE 5 ================= -->
-
-<section id="page5" class="page">
-
-    <div class="proposalBox">
-
-        <div id="teddyFace">
-
-            🧸
-
-        </div>
-
-        <h1>
-
-            Will You Marry Me?
-
-        </h1>
-
-        <p id="moodText">
-
-            Please say yes ❤️
-
-        </p>
-
-        <div class="proposalBtns">
-
-            <button id="yesBtn">
-
-                YES ❤️
-
-            </button>
-
-            <button id="noBtn">
-
-                NO 😒
-
-            </button>
-
-        </div>
-
-        <div id="proposalResult">
-
-        </div>
-
-    </div>
-
-</section>
-
-</div>
-
-<script src="script.js"></script>
-
-</body>
+          </div>
+        </section>
+
+        <section class="memories section" id="memories" aria-labelledby="memories-title">
+          <div class="section-heading">
+            <p class="eyebrow">LITTLE MOMENTS, BIG LOVE</p>
+            <h2 id="memories-title">Our beautiful <em>memories.</em></h2>
+            <p>Every picture holds a little piece of my heart. Add your favorite moments here.</p>
+          </div>
+          <div class="gallery" id="gallery">
+            <article class="memory-card memory-card--tall" style="--card-hue: 329">
+              <button class="memory-card__image" type="button" aria-label="Replace memory photo 1">
+                <span class="memory-card__placeholder"><span>✿</span><b>A favorite day</b><i>YOUR PHOTO HERE</i></span>
+                <img alt="Memory photo 1" hidden>
+              </button><input class="photo-upload" type="file" accept="image/*" aria-label="Upload memory photo 1">
+              <span class="memory-card__number">01</span><p>the little things <span>♥</span></p>
+            </article>
+            <article class="memory-card" style="--card-hue: 263">
+              <button class="memory-card__image" type="button" aria-label="Replace memory photo 2">
+                <span class="memory-card__placeholder"><span>✧</span><b>Just us</b><i>YOUR PHOTO HERE</i></span>
+                <img alt="Memory photo 2" hidden>
+              </button><input class="photo-upload" type="file" accept="image/*" aria-label="Upload memory photo 2">
+              <span class="memory-card__number">02</span><p>my built-in best friend <span>♥</span></p>
+            </article>
+            <article class="memory-card memory-card--tall" style="--card-hue: 40">
+              <button class="memory-card__image" type="button" aria-label="Replace memory photo 3">
+                <span class="memory-card__placeholder"><span>☼</span><b>A day to remember</b><i>YOUR PHOTO HERE</i></span>
+                <img alt="Memory photo 3" hidden>
+              </button><input class="photo-upload" type="file" accept="image/*" aria-label="Upload memory photo 3">
+              <span class="memory-card__number">03</span><p>laughing a little louder <span>♥</span></p>
+            </article>
+          </div>
+          <p class="gallery-hint"><span>✦</span> TAP A CARD TO ADD OR CHANGE A PHOTO <span>✦</span></p>
+        </section>
+
+        <section class="wish section" id="wish" aria-labelledby="wish-title">
+          <div class="wish__stars" aria-hidden="true"></div>
+          <div class="wish__content">
+            <p class="eyebrow">CLOSE YOUR EYES, MAKE IT COUNT</p>
+            <h2 id="wish-title">Make a <em>wish.</em></h2>
+            <p class="wish__intro">The candles are waiting. Your next beautiful chapter is, too.</p>
+            <div class="wish-cake" aria-label="Birthday cake with three candles">
+              <div class="wish-cake__flames" id="candle-flames"><i></i><i></i><i></i></div>
+              <div class="wish-cake__candles"><i></i><i></i><i></i></div>
+              <div class="wish-cake__top"></div><div class="wish-cake__base"></div><div class="wish-cake__plate"></div>
+            </div>
+            <button class="button button--primary" type="button" id="wish-button">Make a wish <span>✦</span></button>
+            <p class="wish__result" id="wish-result" aria-live="polite">May all your dreams come true, Nirali! <span>♥</span></p>
+          </div>
+        </section>
+
+        <section class="gift section" id="gift" aria-labelledby="gift-title">
+          <div class="gift__copy">
+            <p class="eyebrow">ONE LAST LITTLE SURPRISE</p>
+            <h2 id="gift-title">A gift, wrapped<br>in <em>love.</em></h2>
+            <p>There is something special inside. Go on, open it.</p>
+          </div>
+          <button class="gift-box" id="gift-button" type="button" aria-label="Open your birthday gift" aria-expanded="false">
+            <span class="gift-box__glow"></span><span class="gift-box__spark gift-box__spark--one">✦</span><span class="gift-box__spark gift-box__spark--two">✧</span>
+            <span class="gift-box__lid"><i></i></span><span class="gift-box__body"><i></i></span>
+            <span class="gift-box__bow">♡</span><span class="gift-box__prompt">TAP TO OPEN</span>
+          </button>
+          <div class="gift-letter glass" id="gift-letter" aria-hidden="true">
+            <button class="gift-letter__close" type="button" aria-label="Close birthday letter">×</button>
+            <div class="gift-letter__seal">♥</div>
+            <p class="eyebrow">JUST FOR YOU</p>
+            <h3>Dear big sis,</h3>
+            <p>Thank you for being my safe place, my greatest cheerleader, and the person who makes every ordinary day a little brighter. I hope this year gives back even a fraction of all the joy you give everyone around you.</p>
+            <p class="gift-letter__signoff">I love you endlessly. <span>♥</span></p>
+          </div>
+        </section>
+
+        <footer class="finale screen" id="finale" aria-labelledby="finale-title">
+          <canvas id="fireworks" aria-hidden="true"></canvas>
+          <div class="finale__balloon finale__balloon--one" aria-hidden="true"></div>
+          <div class="finale__balloon finale__balloon--two" aria-hidden="true"></div>
+          <div class="finale__balloon finale__balloon--three" aria-hidden="true"></div>
+          <div class="finale__content">
+            <p class="eyebrow"><span></span> AND A MILLION MORE REASONS TO CELEBRATE <span></span></p>
+            <h2 id="finale-title">HAPPY BIRTHDAY<br><em>NIRALI</em> <span>♥</span></h2>
+            <p>Stay blessed, keep smiling,<br>and keep shining forever.</p>
+            <button class="button button--light" type="button" data-scroll="#hero">Back to the beginning <span>↗</span></button>
+            <div class="finale__signature">MADE WITH LOVE, JUST FOR YOU <span>♥</span></div>
+          </div>
+          <div class="finale__bottom">THE WORLD IS BRIGHTER WITH YOU IN IT.</div>
+        </footer>
+      </div>
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
 </html>
