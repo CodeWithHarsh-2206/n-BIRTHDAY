@@ -15,6 +15,7 @@
     <script type="module" src="script.js"></script>
   </head>
   <body>
+    <audio id="birthday-song" src="assets/birthday.mp3" loop preload="auto"></audio>
     <div class="loader" id="loader" aria-label="Preparing your birthday surprise">
       <div class="loader__cake" aria-hidden="true">🎂</div>
       <span>Making a little magic…</span>
@@ -89,7 +90,7 @@
             <div class="cake-plate"></div>
             <div class="cake-spark cake-spark--one">✧</div><div class="cake-spark cake-spark--two">✦</div>
           </div>
-          <div class="hero__side-note">A DAY JUST FOR YOU <span>✳</span> MADE WITH LOVE</div>
+          <div class="hero__side-note">A DAY JUST FOR YOU <span>✳</span> </div>
           <a class="hero__scroll" href="#letter"><span></span> SCROLL TO UNWRAP</a>
         </section>
 
@@ -110,7 +111,7 @@
                 <p>You deserve all the happiness in this world.</p>
                 <p class="letter__closing">Happy Birthday, Nirali! <span class="pink">♥🎂</span></p>
               </div>
-              <div class="letter__card-foot"><span>ALWAYS YOURS</span><span>✦ &nbsp; WITH LOVE &nbsp; ✦</span></div>
+              <div class="letter__card-foot"><span>ALWAYS YOURS</span><span>✦ &nbsp; Dhruv &nbsp; ✦</span></div>
             </div>
           </div>
         </section>
@@ -124,24 +125,38 @@
           <div class="gallery" id="gallery">
             <article class="memory-card memory-card--tall" style="--card-hue: 329">
               <button class="memory-card__image" type="button" aria-label="Replace memory photo 1">
-                <span class="memory-card__placeholder"><span>✿</span><b>A favorite day</b><i>YOUR PHOTO HERE</i></span>
-                <img alt="Memory photo 1" hidden>
+                <span class="memory-card__placeholder" hidden><span>✿</span><b>A favorite day</b><i>YOUR PHOTO HERE</i></span>
+                <img src="assets/1.jpeg" alt="Memory photo 1">
               </button><input class="photo-upload" type="file" accept="image/*" aria-label="Upload memory photo 1">
               <span class="memory-card__number">01</span><p>the little things <span>♥</span></p>
             </article>
             <article class="memory-card" style="--card-hue: 263">
               <button class="memory-card__image" type="button" aria-label="Replace memory photo 2">
-                <span class="memory-card__placeholder"><span>✧</span><b>Just us</b><i>YOUR PHOTO HERE</i></span>
-                <img alt="Memory photo 2" hidden>
+                <span class="memory-card__placeholder" hidden><span>✧</span><b>Just us</b><i>YOUR PHOTO HERE</i></span>
+                <img src="assets/2.jpeg" alt="Memory photo 2">
               </button><input class="photo-upload" type="file" accept="image/*" aria-label="Upload memory photo 2">
               <span class="memory-card__number">02</span><p>my built-in best friend <span>♥</span></p>
             </article>
             <article class="memory-card memory-card--tall" style="--card-hue: 40">
               <button class="memory-card__image" type="button" aria-label="Replace memory photo 3">
-                <span class="memory-card__placeholder"><span>☼</span><b>A day to remember</b><i>YOUR PHOTO HERE</i></span>
-                <img alt="Memory photo 3" hidden>
+                <span class="memory-card__placeholder" hidden><span>☼</span><b>A day to remember</b><i>YOUR PHOTO HERE</i></span>
+                <img src="assets/3.jpeg" alt="Memory photo 3">
               </button><input class="photo-upload" type="file" accept="image/*" aria-label="Upload memory photo 3">
               <span class="memory-card__number">03</span><p>laughing a little louder <span>♥</span></p>
+            </article>
+            <article class="memory-card" style="--card-hue: 342">
+              <button class="memory-card__image" type="button" aria-label="Replace memory photo 4">
+                <span class="memory-card__placeholder" hidden><span>♥</span><b>A sweet smile</b><i>YOUR PHOTO HERE</i></span>
+                <img src="assets/4.jpeg" alt="Memory photo 4">
+              </button><input class="photo-upload" type="file" accept="image/*" aria-label="Upload memory photo 4">
+              <span class="memory-card__number">04</span><p>memories with you <span>♥</span></p>
+            </article>
+            <article class="memory-card" style="--card-hue: 205">
+              <button class="memory-card__image" type="button" aria-label="Replace memory photo 5">
+                <span class="memory-card__placeholder" hidden><span>✦</span><b>A lovely moment</b><i>YOUR PHOTO HERE</i></span>
+                <img src="assets/5.jpeg" alt="Memory photo 5">
+              </button><input class="photo-upload" type="file" accept="image/*" aria-label="Upload memory photo 5">
+              <span class="memory-card__number">05</span><p>always special <span>♥</span></p>
             </article>
           </div>
           <p class="gallery-hint"><span>✦</span> TAP A CARD TO ADD OR CHANGE A PHOTO <span>✦</span></p>
@@ -172,6 +187,8 @@
           <button class="gift-box" id="gift-button" type="button" aria-label="Open your birthday gift" aria-expanded="false">
             <span class="gift-box__glow"></span><span class="gift-box__spark gift-box__spark--one">✦</span><span class="gift-box__spark gift-box__spark--two">✧</span>
             <span class="gift-box__lid"><i></i></span><span class="gift-box__body"><i></i></span>
+            <span class="gift-box__teddy" aria-hidden="true">🧸</span>
+            <span class="gift-box__teddy-banner" aria-hidden="true">HAPPY BIRTHDAY <b>♥</b></span>
             <span class="gift-box__bow">♡</span><span class="gift-box__prompt">TAP TO OPEN</span>
           </button>
           <div class="gift-letter glass" id="gift-letter" aria-hidden="true">

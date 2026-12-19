@@ -54,6 +54,15 @@ document.querySelector("#login-form").addEventListener("submit", (event) => {
   }
 
   error.textContent = "";
+  void music.start()
+    .then(() => {
+      if (!music.playing) return;
+      musicButton.classList.add("is-playing");
+      musicButton.setAttribute("aria-pressed", "true");
+      musicButton.setAttribute("aria-label", "Pause birthday music");
+      musicButton.querySelector(".music-toggle__label").textContent = "PAUSE MUSIC";
+    })
+    .catch(() => showToast("Music couldn't start. Please tap the music button."));
   document.body.classList.remove("is-locked");
   site.setAttribute("aria-hidden", "false");
   site.classList.add("is-visible");
@@ -149,6 +158,7 @@ function closeGift() {
   giftLetter.classList.remove("is-open");
   giftLetter.setAttribute("aria-hidden", "true");
   giftButton.setAttribute("aria-expanded", "false");
+  giftButton.classList.remove("is-open");
   giftButton.focus();
 }
 giftButton.addEventListener("click", () => {
@@ -158,12 +168,13 @@ giftButton.addEventListener("click", () => {
   }
   giftButton.classList.add("is-open");
   giftButton.setAttribute("aria-expanded", "true");
-  burstConfetti(48);
+  burstConfetti(120);
+  window.setTimeout(() => burstConfetti(80), reducedMotion ? 0 : 650);
   window.setTimeout(() => {
     giftLetter.classList.add("is-open");
     giftLetter.setAttribute("aria-hidden", "false");
     document.querySelector(".gift-letter__close").focus();
-  }, reducedMotion ? 0 : 600);
+  }, reducedMotion ? 0 : 1900);
 });
 document.querySelector(".gift-letter__close").addEventListener("click", closeGift);
 document.addEventListener("keydown", (event) => {
@@ -172,61 +183,24 @@ document.addEventListener("keydown", (event) => {
 
 class BirthdayMusic {
   constructor() {
-    this.context = null;
-    this.master = null;
-    this.timer = null;
-    this.step = 0;
+    this.audio = document.querySelector("#birthday-song");
+    this.audio.loop = true;
+    this.audio.volume = Number(document.querySelector("#music-volume").value);
     this.playing = false;
-    this.notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 392, 349.23, 261.63, 329.63, 440, 392, 349.23, 329.63, 293.66, 261.63];
   }
 
   async start() {
-    if (!this.context) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) {
-        showToast("Background music isn't supported in this browser.");
-        return;
-      }
-      this.context = new AudioContextClass();
-      this.master = this.context.createGain();
-      this.master.gain.value = Number(document.querySelector("#music-volume").value);
-      this.master.connect(this.context.destination);
-    }
-    await this.context.resume();
-    this.playing = true;
-    this.playNote();
-    this.timer = window.setInterval(() => this.playNote(), 430);
-  }
-
-  playNote() {
-    if (!this.playing || !this.context || !this.master) return;
-    const now = this.context.currentTime;
-    const frequency = this.notes[this.step % this.notes.length];
-    this.step += 1;
-    [[frequency, 0.048], [frequency * 1.5, 0.016]].forEach(([hz, volume]) => {
-      const oscillator = this.context.createOscillator();
-      const gain = this.context.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = hz;
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.035);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
-      oscillator.connect(gain);
-      gain.connect(this.master);
-      oscillator.start(now);
-      oscillator.stop(now + 0.74);
-    });
+    await this.audio.play();
+    this.playing = !this.audio.paused;
   }
 
   async stop() {
+    this.audio.pause();
     this.playing = false;
-    window.clearInterval(this.timer);
-    this.timer = null;
-    if (this.context?.state === "running") await this.context.suspend();
   }
 
   setVolume(value) {
-    if (this.master && this.context) this.master.gain.setTargetAtTime(Number(value), this.context.currentTime, 0.06);
+    this.audio.volume = Number(value);
   }
 }
 
