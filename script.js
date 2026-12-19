@@ -91,40 +91,6 @@ document.querySelectorAll(".topbar__nav a, .hero__scroll, .wordmark, .finale__bo
 });
 
 document.querySelectorAll(".memory-card").forEach((card) => {
-  const trigger = card.querySelector(".memory-card__image");
-  const picker = card.querySelector(".photo-upload");
-  const image = card.querySelector("img");
-  const placeholder = card.querySelector(".memory-card__placeholder");
-  trigger.addEventListener("click", () => picker.click());
-  picker.addEventListener("change", () => {
-    const file = picker.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      showToast("Please choose an image file.");
-      picker.value = "";
-      return;
-    }
-    if (file.size > 12 * 1024 * 1024) {
-      showToast("That photo is a little large. Choose one under 12 MB.");
-      picker.value = "";
-      return;
-    }
-    const reader = new FileReader();
-    reader.addEventListener("load", () => {
-      if (typeof reader.result !== "string") {
-        showToast("That photo couldn't be loaded. Please try another.");
-        return;
-      }
-      image.src = reader.result;
-      image.hidden = false;
-      placeholder.hidden = true;
-      trigger.setAttribute("aria-label", "Replace this memory photo");
-      showToast("A lovely memory, saved for this visit.");
-    });
-    reader.addEventListener("error", () => showToast("That photo couldn't be loaded. Please try another."));
-    reader.readAsDataURL(file);
-  });
-
   card.addEventListener("pointermove", (event) => {
     if (reducedMotion || event.pointerType === "touch") return;
     const rect = card.getBoundingClientRect();
